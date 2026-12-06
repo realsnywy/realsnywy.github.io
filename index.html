@@ -1,57 +1,65 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-
-<head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Snywy</title>
-
-    <meta name="description" content="Gabriel 'Snywy' Furtado's portfolio thingie. Currently under construction.">
-    <meta property="og:title" content="Snywy">
-    <meta property="og:description" content="Working on something new. Come back soon.">
-    <meta property="og:type" content="website">
-
-    <link rel="icon" href="/favicon-light.ico" media="(prefers-color-scheme: light)">
-    <link rel="icon" href="/favicon-dark.ico" media="(prefers-color-scheme: dark)">
-
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Comic+Neue:ital,wght@0,300;0,400;0,700;1,300;1,400;1,700&display=swap" rel="stylesheet">
-
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
-        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
-
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
-
-    <link rel="stylesheet" href="styles.css">
-</head>
-
-<body class="d-flex flex-column min-vh-100 text-center fade-in">
-
-    <main class="container px-3 flex-grow-1 d-flex flex-column justify-content-center align-items-center">
-        <h1 class="fw-bold mb-4">Ah, here we go again.</h1>
-
-        <div class="mb-5">
-            <a href="https://www.youtube.com/watch?v=dQw4w9WgXcQ" target="_blank" class="btn btn-outline-light custom-btn">
-                <i class="bi bi-play-circle-fill me-2"></i> Find me elsewhere
-            </a>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link
+      id="favicon"
+      class="theme-icon"
+      rel="icon"
+      type="image/png"
+      data-light="./assets/imgs/Snywy(LogoWhite).svg"
+      data-dark="./assets/imgs/Snywy(LogoBlack).svg"
+      href="./assets/imgs/Snywy(LogoWhite).svg"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,slnt,wdth,wght,GRAD,ROND@1..144,-10..0,25..151,1..1000,-200..150,0..100&display=swap"
+      rel="stylesheet"
+    />
+    <!--Google Sans Flex-->
+    <link rel="stylesheet" href="./styles.css" />
+    <title>SnywyOS</title>
+  </head>
+  <body>
+    <header>
+      <section class="navBar">
+        <img
+          class="theme-icon"
+          src="./assets/imgs/Snywy(LogoWhite).svg"
+          alt="SnywyOS"
+        />
+        <div class="containerBtn">
+          <a class="active" data-tab="home" href="#home">home</a>
+          <a data-tab="projects" href="#projects">projects</a>
+          <a data-tab="comission" href="#comission">comission</a>
+          <a data-tab="about" href="#about">about</a>
+          <a data-tab="links" href="#links">links</a>
         </div>
-
-        <p style="max-width: 255px; text-align: justify;">Uhm... I'm working on it don't worry! Someone has to get some paws dirty to have this ""cool"" website done. Anyways. Bye, I guess.</p>
-
-        <div class="mt-4">
-            <img src="https://i.imgur.com/gtlSPSI.png" class="img-fluid" style="max-width:540px;"
-                alt="Under construction illustration">
-        </div>
+      </section>
+    </header>
+    <main>
+      <section id="tab-home" class="content-row active">
+        <home-page></home-page>
+      </section>
+      <section id="tab-projects" class="content-row">
+        <projects-page></projects-page>
+      </section>
+      <section id="tab-comission" class="content-row">
+        <comission-page></comission-page>
+      </section>
+      <section id="tab-links" class="content-row">
+        <links-page></links-page>
+      </section>
+      <section id="tab-about" class="content-row">
+        <about-page></about-page>
+      </section>
+      <footer style="user-select: none">
+        <p><span id="current-year"></span> &#64; Snywy the Dwagon</p>
+      </footer>
     </main>
-
-    <footer class="py-4">
-        2026 @ RealSnywy
-    </footer>
-
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
-        integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
-        crossorigin="anonymous"></script>
-</body>
-
+  </body>
+  <script src="https://cdn.jsdelivr.net/npm/mousetrap@1.6.5/mousetrap.min.js"></script>
+  <script src="./script.js"></script>
 </html>
