@@ -1,10 +1,26 @@
 document.getElementById("current-year").textContent = new Date().getFullYear();
 
+/* Start every reload at the top instead of restoring an old scroll offset */
+if ('scrollRestoration' in history) {
+  history.scrollRestoration = 'manual';
+}
+
+function resetScrollToTop() {
+  window.scrollTo(0, 0);
+}
+
+resetScrollToTop();
+document.addEventListener('DOMContentLoaded', resetScrollToTop, { once: true });
+
 /* Material 3 Expressive motion helpers */
 
 const reduceMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
 
 const motion = {
+  spatial: {
+    duration: 500,
+    easing: 'cubic-bezier(0.38, 1.21, 0.22, 1.00)'
+  },
   spatialFast: {
     duration: 350,
     easing: 'cubic-bezier(0.42, 1.67, 0.21, 0.90)'
@@ -15,12 +31,154 @@ const motion = {
   }
 };
 
-function animatePageIn(section) {
-  if (!section || reduceMotionQuery.matches) return;
+const IFRAME_LOAD_TIMEOUT = 2000;
 
-  section.classList.remove('page-enter');
-  void section.offsetWidth; /* restart the spring animation */
-  section.classList.add('page-enter');
+/* Material 3 view/iframe transition helpers */
+
+function trackIframes(root) {
+  root.querySelectorAll('iframe').forEach(iframe => {
+    if (iframe.dataset.motionTracked === 'true') return;
+    iframe.dataset.motionTracked = 'true';
+
+    if (iframe.contentDocument?.readyState === 'complete') {
+      iframe.dataset.loaded = 'true';
+    }
+
+    iframe.addEventListener('load', () => {
+      iframe.dataset.loaded = 'true';
+    }, { once: true });
+  });
+}
+
+function waitForIframes(section) {
+  if (!section) return Promise.resolve();
+
+  const pending = Array.from(section.querySelectorAll('iframe'))
+    .filter(iframe => iframe.dataset.loaded !== 'true');
+
+  if (pending.length === 0) return Promise.resolve();
+
+  return new Promise(resolve => {
+    let remaining = pending.length;
+    let settled = false;
+    let timer;
+
+    const finish = () => {
+      if (settled) return;
+      settled = true;
+      clearTimeout(timer);
+      pending.forEach(iframe => iframe.removeEventListener('load', onLoad));
+      resolve();
+    };
+
+    const onLoad = () => {
+      remaining -= 1;
+      if (remaining <= 0) finish();
+    };
+
+    pending.forEach(iframe => iframe.addEventListener('load', onLoad, { once: true }));
+    timer = setTimeout(finish, IFRAME_LOAD_TIMEOUT);
+  });
+}
+
+function updateNav(name) {
+  document.querySelectorAll('.containerBtn a').forEach(link => {
+    const isActive = link.dataset.tab === name;
+    link.classList.toggle('active', isActive);
+
+    /* The selected nav pill gets the one expressive micro-bounce */
+    if (isActive && !reduceMotionQuery.matches) {
+      link.animate(
+        [
+          { transform: 'scale(0.92)' },
+          { transform: 'scale(1)' }
+        ],
+        motion.spatialFast
+      );
+    }
+  });
+}
+
+function activateView(incoming) {
+  document.querySelectorAll('main .content-row').forEach(section => {
+    const isActive = section === incoming;
+    section.classList.toggle('active', isActive);
+    section.classList.remove('view-leave', 'view-loading', 'view-enter');
+    section.querySelectorAll('iframe.iframe-enter').forEach(iframe => {
+      iframe.classList.remove('iframe-enter');
+    });
+    if (!isActive) section.removeAttribute('aria-busy');
+  });
+
+  incoming.removeAttribute('aria-busy');
+}
+
+function leaveView(section) {
+  if (!section) return Promise.resolve();
+
+  return new Promise(resolve => {
+    let settled = false;
+    let timer;
+
+    const finish = () => {
+      if (settled) return;
+      settled = true;
+      clearTimeout(timer);
+      section.removeEventListener('animationend', onEnd);
+      /* Keep view-leave in place so the faded view stays invisible until hidden. */
+      resolve();
+    };
+
+    const onEnd = event => {
+      if (event.target === section && event.animationName === 'view-fade-out') {
+        finish();
+      }
+    };
+
+    section.addEventListener('animationend', onEnd);
+    section.classList.remove('view-enter', 'view-loading');
+    section.querySelectorAll('iframe.iframe-enter').forEach(iframe => {
+      iframe.classList.remove('iframe-enter');
+    });
+    section.classList.add('view-leave');
+    void section.offsetWidth; /* force the fade to start from the current frame */
+    timer = setTimeout(finish, motion.fade.duration + 80);
+  });
+}
+
+function enterView(section) {
+  section.classList.remove('view-leave', 'view-loading');
+  void section.offsetWidth; /* commit the visible display/layout state first */
+  section.classList.add('view-enter');
+
+  const iframes = Array.from(section.querySelectorAll('iframe'));
+
+  iframes.forEach(iframe => {
+    iframe.classList.remove('iframe-enter');
+    void iframe.offsetWidth; /* restart the iframe spring after layout */
+    iframe.classList.add('iframe-enter');
+  });
+
+  let settled = false;
+  let timer;
+
+  const finish = () => {
+    if (settled) return;
+    settled = true;
+    clearTimeout(timer);
+    section.removeEventListener('animationend', onEnd);
+    section.classList.remove('view-enter');
+    iframes.forEach(iframe => iframe.classList.remove('iframe-enter'));
+  };
+
+  const onEnd = event => {
+    if (event.target === section && event.animationName === 'intro-rise') {
+      finish();
+    }
+  };
+
+  section.addEventListener('animationend', onEnd);
+  timer = setTimeout(finish, motion.spatial.duration + 120);
 }
 
 function setTheme(theme) { // theme = 'light' or 'dark'
@@ -38,29 +196,40 @@ function setTheme(theme) { // theme = 'light' or 'dark'
 /* Load the HTML files from ./assets/pages into their section */
 
 class PageLoader extends HTMLElement {
+  constructor() {
+    super();
+    this.ready = new Promise(resolve => {
+      this._resolveReady = resolve;
+    });
+  }
+
   getPageName() {
     return this.getAttribute('page');
   }
 
   async connectedCallback() {
-    if (this.dataset.loaded) return;
+    if (this.dataset.loaded) {
+      this._resolveReady();
+      return;
+    }
     this.dataset.loaded = 'true';
 
     const name = this.getPageName();
-    if (!name) return;
+    if (!name) {
+      this._resolveReady();
+      return;
+    }
 
     try {
       const response = await fetch(`./assets/pages/${name}.html`);
       if (!response.ok) throw new Error(`Could not load ${name}.html (${response.status})`);
       this.innerHTML = await response.text();
-
-      const section = this.closest('.content-row');
-      if (section && section.classList.contains('active')) {
-        animatePageIn(section);
-      }
+      trackIframes(this);
     } catch (error) {
       console.error(error);
       this.innerHTML = `<p>Could not load <b>${name}.html</b>. If you opened index.html directly, use a local server (VS Code Live Server, or run <code>python -m http.server</code>).</p>`;
+    } finally {
+      this._resolveReady();
     }
   }
 }
@@ -75,32 +244,72 @@ class PageLoader extends HTMLElement {
 
 /* Switch sections without leaving index.html */
 
-function showTab(name) {
-  let activeSection = null;
+let navigationToken = 0;
+let initialViewShown = false;
 
-  document.querySelectorAll('main .content-row').forEach(section => {
-    const isActive = section.id === 'tab-' + name;
-    section.classList.toggle('active', isActive);
-    if (isActive) activeSection = section;
-  });
+async function showTab(name) {
+  const token = ++navigationToken;
+  const incoming = document.getElementById('tab-' + name);
 
-  animatePageIn(activeSection);
+  updateNav(name);
 
-  document.querySelectorAll('.containerBtn a').forEach(link => {
-    const isActive = link.dataset.tab === name;
-    link.classList.toggle('active', isActive);
+  if (!incoming) return;
 
-    /* The selected nav pill gets the one expressive micro-bounce */
-    if (isActive && !reduceMotionQuery.matches) {
-      link.animate(
-        [
-          { transform: 'scale(0.92)' },
-          { transform: 'scale(1)' }
-        ],
-        motion.spatialFast
-      );
+  const outgoing = document.querySelector('main .content-row.active');
+
+  /* Initial index load: the CSS entrance runs as soon as the partial is ready */
+  if (!initialViewShown) {
+    initialViewShown = true;
+
+    if (reduceMotionQuery.matches) {
+      activateView(incoming);
+      return;
     }
-  });
+
+    const loader = incoming.firstElementChild;
+    if (loader && loader.ready) await loader.ready;
+    if (token !== navigationToken) return;
+
+    activateView(incoming);
+    return;
+  }
+
+  if (incoming === outgoing) {
+    incoming.classList.remove('view-leave');
+    return;
+  }
+
+  if (reduceMotionQuery.matches) {
+    activateView(incoming);
+    return;
+  }
+
+  const loader = incoming.firstElementChild;
+  if (loader && loader.ready) await loader.ready;
+  if (token !== navigationToken) return;
+
+  if (outgoing) {
+    await leaveView(outgoing);
+    if (token !== navigationToken) return;
+  }
+
+  /* Commit the incoming display state before applying any animation. */
+  incoming.classList.add('view-loading', 'active');
+  void incoming.offsetWidth;
+
+  /* Hide the outgoing view only after the incoming view is display-committed. */
+  if (outgoing) {
+    outgoing.classList.remove('active', 'view-leave');
+    void outgoing.offsetWidth;
+  }
+
+  incoming.setAttribute('aria-busy', 'true');
+
+  await waitForIframes(incoming);
+  if (token !== navigationToken) return;
+
+  incoming.removeAttribute('aria-busy');
+  enterView(incoming);
 }
 
 function showTabFromHash() {

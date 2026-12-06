@@ -125,6 +125,8 @@ main {
   padding-top: 90px; /* altura aproximada do header */
   padding-bottom: 90px; /* altura aproximada do footer */
   box-sizing: border-box;
+  overflow-x: visible;
+  overflow-y: clip; /* keep entrance translateY offsets out of document overflow */
 }
 
 footer {
@@ -833,11 +835,40 @@ main section.content-row.active {
   flex-direction: column;
 }
 
-/* Page changes: quiet spring rise, kept secondary to the home hero */
-main section.content-row.page-enter {
-  animation:
-    page-fade var(--motion-fade) var(--motion-fade-easing),
-    page-rise var(--motion-spatial-fast) var(--motion-spatial-fast-easing);
+/* Page changes: fade the old view, then spring the incoming view into place */
+main section.content-row.view-leave {
+  animation: view-fade-out var(--motion-fade) var(--motion-fade-easing) both;
+  pointer-events: none;
+}
+
+@keyframes view-fade-out {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+main section.content-row.view-loading {
+  opacity: 0;
+  pointer-events: none;
+}
+
+main section.content-row.view-enter {
+  transform-origin: center top;
+  animation-name: page-fade, intro-rise;
+  animation-duration: var(--motion-fade-duration), var(--motion-spatial-duration);
+  animation-timing-function: var(--motion-fade-easing), var(--motion-spatial-easing);
+  animation-fill-mode: both, both;
+}
+
+/* Direct iframe animation avoids section-selector specificity conflicts */
+iframe.iframe-enter {
+  animation-name: page-fade, iframe-morph;
+  animation-duration: var(--motion-fade-duration), var(--motion-spatial-duration);
+  animation-timing-function: var(--motion-fade-easing), var(--motion-spatial-easing);
+  animation-fill-mode: both, both;
 }
 
 @keyframes page-fade {
@@ -849,45 +880,58 @@ main section.content-row.page-enter {
   }
 }
 
-@keyframes page-rise {
+@keyframes intro-rise {
   from {
-    transform: translateY(10px);
-  }
-  to {
-    transform: translateY(0);
-  }
-}
-
-/* Hero moment: home headline + banner arrive with expressive spring physics */
-#tab-home.active h1 {
-  animation:
-    hero-fade var(--motion-fade) var(--motion-fade-easing),
-    hero-rise var(--motion-spatial) var(--motion-spatial-easing);
-}
-
-#tab-home.active .banner {
-  transform-origin: center bottom;
-  animation:
-    hero-fade var(--motion-fade) var(--motion-fade-easing) 70ms both,
-    hero-rise var(--motion-spatial) var(--motion-spatial-easing) 70ms both;
-}
-
-@keyframes hero-fade {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
-}
-
-@keyframes hero-rise {
-  from {
-    transform: translateY(24px) scale(0.94);
+    transform: translateY(16px) scale(0.97);
   }
   to {
     transform: translateY(0) scale(1);
   }
+}
+
+@keyframes iframe-morph {
+  from {
+    border-radius: 34px;
+    transform: scale(0.985);
+  }
+  to {
+    border-radius: var(--border-radius);
+    transform: scale(1);
+  }
+}
+
+/* Pure-CSS staggered entrance for the initial index load */
+.navBar {
+  animation-name: page-fade, intro-rise;
+  animation-duration: var(--motion-fade-duration), var(--motion-spatial-duration);
+  animation-timing-function: var(--motion-fade-easing), var(--motion-spatial-easing);
+  animation-delay: 0ms, 0ms;
+  animation-fill-mode: both, both;
+}
+
+#tab-home.active h1 {
+  animation-name: page-fade, intro-rise;
+  animation-duration: var(--motion-fade-duration), var(--motion-spatial-duration);
+  animation-timing-function: var(--motion-fade-easing), var(--motion-spatial-easing);
+  animation-delay: 80ms, 80ms;
+  animation-fill-mode: both, both;
+}
+
+#tab-home.active .banner {
+  transform-origin: center bottom;
+  animation-name: page-fade, intro-rise;
+  animation-duration: var(--motion-fade-duration), var(--motion-spatial-duration);
+  animation-timing-function: var(--motion-fade-easing), var(--motion-spatial-easing);
+  animation-delay: 160ms, 160ms;
+  animation-fill-mode: both, both;
+}
+
+footer {
+  animation-name: page-fade, intro-rise;
+  animation-duration: var(--motion-fade-duration), var(--motion-spatial-duration);
+  animation-timing-function: var(--motion-fade-easing), var(--motion-spatial-easing);
+  animation-delay: 240ms, 240ms;
+  animation-fill-mode: both, both;
 }
 
 section.content-grid {
@@ -1074,9 +1118,19 @@ section.content-grid {
     transform: none !important;
   }
 
+  .navBar,
   #tab-home.active h1,
   #tab-home.active .banner,
-  main section.content-row.page-enter {
+  footer,
+  main section.content-row.view-leave,
+  main section.content-row.view-enter,
+  iframe.iframe-enter {
     animation: none !important;
+  }
+
+  main section.content-row.view-loading,
+  main section.content-row.view-leave {
+    opacity: 1 !important;
+    pointer-events: auto !important;
   }
 }
