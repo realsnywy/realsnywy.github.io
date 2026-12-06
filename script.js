@@ -1,5 +1,28 @@
 document.getElementById("current-year").textContent = new Date().getFullYear();
 
+/* Material 3 Expressive motion helpers */
+
+const reduceMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+const motion = {
+  spatialFast: {
+    duration: 350,
+    easing: 'cubic-bezier(0.42, 1.67, 0.21, 0.90)'
+  },
+  fade: {
+    duration: 200,
+    easing: 'cubic-bezier(0.34, 0.80, 0.34, 1.00)'
+  }
+};
+
+function animatePageIn(section) {
+  if (!section || reduceMotionQuery.matches) return;
+
+  section.classList.remove('page-enter');
+  void section.offsetWidth; /* restart the spring animation */
+  section.classList.add('page-enter');
+}
+
 function setTheme(theme) { // theme = 'light' or 'dark'
   document.querySelectorAll('.theme-icon').forEach(el => {
     const newSrc = el.dataset[theme];
@@ -30,6 +53,11 @@ class PageLoader extends HTMLElement {
       const response = await fetch(`./assets/pages/${name}.html`);
       if (!response.ok) throw new Error(`Could not load ${name}.html (${response.status})`);
       this.innerHTML = await response.text();
+
+      const section = this.closest('.content-row');
+      if (section && section.classList.contains('active')) {
+        animatePageIn(section);
+      }
     } catch (error) {
       console.error(error);
       this.innerHTML = `<p>Could not load <b>${name}.html</b>. If you opened index.html directly, use a local server (VS Code Live Server, or run <code>python -m http.server</code>).</p>`;
@@ -48,12 +76,30 @@ class PageLoader extends HTMLElement {
 /* Switch sections without leaving index.html */
 
 function showTab(name) {
+  let activeSection = null;
+
   document.querySelectorAll('main .content-row').forEach(section => {
-    section.classList.toggle('active', section.id === 'tab-' + name);
+    const isActive = section.id === 'tab-' + name;
+    section.classList.toggle('active', isActive);
+    if (isActive) activeSection = section;
   });
 
+  animatePageIn(activeSection);
+
   document.querySelectorAll('.containerBtn a').forEach(link => {
-    link.classList.toggle('active', link.dataset.tab === name);
+    const isActive = link.dataset.tab === name;
+    link.classList.toggle('active', isActive);
+
+    /* The selected nav pill gets the one expressive micro-bounce */
+    if (isActive && !reduceMotionQuery.matches) {
+      link.animate(
+        [
+          { transform: 'scale(0.92)' },
+          { transform: 'scale(1)' }
+        ],
+        motion.spatialFast
+      );
+    }
   });
 }
 
@@ -147,7 +193,10 @@ Mousetrap.bind('p a w', () => {
             { opacity: 1, offset: 0.15 },
             { opacity: 0 }
         ],
-        { duration: 1200, easing: 'ease-out' }
+        {
+            duration: reduceMotionQuery.matches ? 900 : 1200,
+            easing: motion.fade.easing
+        }
     );
 });
 

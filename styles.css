@@ -8,6 +8,23 @@
   --text-black: black;
   --padding-btn: 15px 15px 15px 15px;
   /* top right bottom left */
+
+  /* Material 3 Expressive motion tokens */
+  --motion-spatial-duration: 500ms;
+  --motion-spatial-easing: cubic-bezier(0.38, 1.21, 0.22, 1);
+  --motion-spatial-fast-duration: 350ms;
+  --motion-spatial-fast-easing: cubic-bezier(0.42, 1.67, 0.21, 0.9);
+  --motion-fade-duration: 200ms;
+  --motion-fade-easing: cubic-bezier(0.34, 0.8, 0.34, 1);
+
+  --motion-spatial: var(--motion-spatial-duration) var(--motion-spatial-easing);
+  --motion-spatial-fast: var(--motion-spatial-fast-duration) var(--motion-spatial-fast-easing);
+  --motion-fade: var(--motion-fade-duration) var(--motion-fade-easing);
+
+  /* Subtle shape-morph targets (buttons and cards) */
+  --shape-btn-hover: 18px;
+  --shape-btn-press: 14px;
+  --shape-card-hover: 20px;
 }
 
 * {
@@ -233,9 +250,12 @@ iframe {
   border-color: transparent;
   color: var(--text-light);
   transition:
-    background-color 0.2s ease,
-    box-shadow 0.2s ease,
-    transform 0.1s ease;
+    background-color var(--motion-fade),
+    color var(--motion-fade),
+    border-color var(--motion-fade),
+    box-shadow var(--motion-fade),
+    border-radius var(--motion-spatial-fast),
+    transform var(--motion-spatial-fast);
   -webkit-tap-highlight-color: transparent;
   user-select: none;
 }
@@ -244,6 +264,8 @@ iframe {
   background-color: color-mix(in srgb, var(--color-main) 45%, transparent);
   color: var(--color-light);
   box-shadow: 0 1px 3px rgb(0 0 0 / 18%);
+  border-radius: var(--shape-btn-hover);
+  transform: translateY(-1px);
   cursor: pointer;
 }
 
@@ -251,11 +273,13 @@ iframe {
   background-color: var(--color-main);
   color: var(--color-darkVr);
   box-shadow: 0 1px 3px rgb(0 0 0 / 20%);
+  border-radius: var(--shape-btn-hover);
 }
 
 .navBar a:active {
   background-color: color-mix(in srgb, var(--color-main) 60%, transparent);
-  transform: scale(0.97);
+  border-radius: var(--shape-btn-press);
+  transform: scale(0.96);
 }
 
 .navBar a:focus-visible {
@@ -290,6 +314,16 @@ iframe {
   border-radius: 28px;
   background-color: color-mix(in srgb, var(--text-light) 8%, transparent);
   box-shadow: 0 1px 2px rgb(0 0 0 / 30%);
+  transition:
+    border-radius var(--motion-spatial),
+    box-shadow var(--motion-fade),
+    transform var(--motion-spatial);
+}
+
+.cardRef:hover {
+  border-radius: 22px;
+  box-shadow: 0 4px 12px rgb(0 0 0 / 35%);
+  transform: translateY(-2px);
 }
 
 .cardRef p {
@@ -304,7 +338,7 @@ iframe {
   width: 100%;
   height: auto;
   cursor: zoom-in;
-  transition: filter 0.2s ease;
+  transition: filter var(--motion-fade);
 }
 
 .cardRef img:hover {
@@ -317,17 +351,26 @@ iframe {
   position: fixed;
   inset: 0;
   z-index: 100;
-  display: none;
+  display: flex;
   align-items: center;
   justify-content: center;
   padding: 24px;
   background-color: rgb(0 0 0 / 85%);
   backdrop-filter: blur(6px);
   cursor: zoom-out;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition:
+    opacity var(--motion-fade),
+    visibility 0s linear var(--motion-fade-duration);
 }
 
 .lightbox.show {
-  display: flex;
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transition: opacity var(--motion-fade);
 }
 
 .lightbox img {
@@ -335,6 +378,12 @@ iframe {
   max-height: 100%;
   border-radius: 16px;
   box-shadow: 0 8px 32px rgb(0 0 0 / 50%);
+  transform: scale(0.94);
+  transition: transform var(--motion-spatial);
+}
+
+.lightbox.show img {
+  transform: scale(1);
 }
 
 .lightbox-close {
@@ -350,11 +399,16 @@ iframe {
   font-size: 32px;
   line-height: 1;
   cursor: pointer;
-  transition: background-color 0.2s ease;
+  transition:
+    background-color var(--motion-fade),
+    border-radius var(--motion-spatial-fast),
+    transform var(--motion-spatial-fast);
 }
 
 .lightbox-close:hover {
   background-color: color-mix(in srgb, var(--text-light) 22%, transparent);
+  border-radius: 16px;
+  transform: rotate(90deg);
 }
 
 .site-preview {
@@ -370,7 +424,9 @@ iframe {
   border-radius: var(--border-radius);
   overflow: hidden;
   cursor: pointer;
-  transition: transform 0.2s ease;
+  transition:
+    transform var(--motion-spatial),
+    border-radius var(--motion-spatial);
 }
 
 .site-preview img {
@@ -378,10 +434,16 @@ iframe {
   width: 100%;
   height: auto;
   border-radius: var(--border-radius);
+  transition: border-radius var(--motion-spatial);
 }
 
 .site-preview a:hover {
-  transform: scale(1.05);
+  border-radius: var(--shape-btn-hover);
+  transform: scale(1.03);
+}
+
+.site-preview a:hover img {
+  border-radius: var(--shape-btn-hover);
 }
 
 .site-preview a:focus-visible {
@@ -412,16 +474,25 @@ iframe {
 }
 
 .secret-link:not([hidden]) {
-  animation: secret-pop 0.25s ease-out;
+  animation:
+    secret-fade var(--motion-fade) var(--motion-fade-easing),
+    secret-pop var(--motion-spatial-fast) var(--motion-spatial-fast-easing);
+}
+
+@keyframes secret-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
 }
 
 @keyframes secret-pop {
   from {
-    opacity: 0;
     transform: scale(0.92);
   }
   to {
-    opacity: 1;
     transform: scale(1);
   }
 }
@@ -480,11 +551,18 @@ iframe {
   border-radius: var(--border-radius);
   background-color: color-mix(in srgb, var(--text-light) 8%, transparent);
   box-shadow: 0 1px 2px rgb(0 0 0 / 30%);
-  transition: box-shadow 0.2s ease;
+  transition:
+    background-color var(--motion-fade),
+    border-radius var(--motion-spatial),
+    box-shadow var(--motion-fade),
+    transform var(--motion-spatial);
 }
 
 .linkCard:hover {
+  background-color: color-mix(in srgb, var(--text-light) 12%, transparent);
+  border-radius: var(--shape-card-hover);
   box-shadow: 0 4px 12px rgb(0 0 0 / 35%);
+  transform: translateY(-2px);
 }
 
 .linkCard img {
@@ -511,8 +589,12 @@ iframe {
   border-color: transparent;
   color: var(--text-light);
   transition:
-    background-color 0.2s ease,
-    box-shadow 0.2s ease;
+    background-color var(--motion-fade),
+    color var(--motion-fade),
+    border-color var(--motion-fade),
+    box-shadow var(--motion-fade),
+    border-radius var(--motion-spatial-fast),
+    transform var(--motion-spatial-fast);
   -webkit-tap-highlight-color: transparent;
   user-select: none;
 }
@@ -521,11 +603,15 @@ iframe {
   background-color: color-mix(in srgb, var(--color-main) 45%, transparent);
   color: var(--text-light);
   box-shadow: 0 1px 3px rgb(0 0 0 / 18%);
+  border-radius: var(--shape-btn-hover);
+  transform: translateY(-1px);
   cursor: pointer;
 }
 
 .linkBtn:active {
   background-color: color-mix(in srgb, var(--color-main) 60%, transparent);
+  border-radius: var(--shape-btn-press);
+  transform: scale(0.96);
 }
 
 .linkBtn:focus-visible {
@@ -556,11 +642,16 @@ iframe {
   box-shadow: 0 1px 2px rgb(0 0 0 / 30%);
   text-decoration: none;
   color: inherit;
-  transition: box-shadow 0.2s ease;
+  transition:
+    border-radius var(--motion-spatial),
+    box-shadow var(--motion-fade),
+    transform var(--motion-spatial);
 }
 
 .jamBanner:hover {
+  border-radius: var(--shape-card-hover);
   box-shadow: 0 4px 12px rgb(0 0 0 / 35%);
+  transform: translateY(-3px);
 }
 
 .jamBanner:focus-visible {
@@ -582,6 +673,11 @@ iframe {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  transition: transform var(--motion-spatial);
+}
+
+.jamBanner:hover .bannerJam {
+  transform: scale(1.04);
 }
 
 .info {
@@ -626,11 +722,16 @@ iframe {
   border-radius: var(--border-radius);
   background: var(--color-darkVr);
   box-shadow: 0 1px 3px rgb(0 0 0 / 25%);
-  transition: box-shadow 0.25s ease;
+  transition:
+    border-radius var(--motion-spatial),
+    box-shadow var(--motion-fade),
+    transform var(--motion-spatial);
 }
 
 .project:hover {
+  border-radius: var(--shape-card-hover);
   box-shadow: 0 8px 24px rgb(0 0 0 / 35%);
+  transform: translateY(-2px);
 }
 
 .project + .project {
@@ -732,6 +833,63 @@ main section.content-row.active {
   flex-direction: column;
 }
 
+/* Page changes: quiet spring rise, kept secondary to the home hero */
+main section.content-row.page-enter {
+  animation:
+    page-fade var(--motion-fade) var(--motion-fade-easing),
+    page-rise var(--motion-spatial-fast) var(--motion-spatial-fast-easing);
+}
+
+@keyframes page-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes page-rise {
+  from {
+    transform: translateY(10px);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+/* Hero moment: home headline + banner arrive with expressive spring physics */
+#tab-home.active h1 {
+  animation:
+    hero-fade var(--motion-fade) var(--motion-fade-easing),
+    hero-rise var(--motion-spatial) var(--motion-spatial-easing);
+}
+
+#tab-home.active .banner {
+  transform-origin: center bottom;
+  animation:
+    hero-fade var(--motion-fade) var(--motion-fade-easing) 70ms both,
+    hero-rise var(--motion-spatial) var(--motion-spatial-easing) 70ms both;
+}
+
+@keyframes hero-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes hero-rise {
+  from {
+    transform: translateY(24px) scale(0.94);
+  }
+  to {
+    transform: translateY(0) scale(1);
+  }
+}
+
 section.content-grid {
   height: 100%;
   display: grid;
@@ -757,7 +915,7 @@ section.content-grid {
     border-radius: 999px;
     border: 3px solid transparent;
     background-clip: padding-box;
-    transition: background-color 0.2s ease;
+    transition: background-color var(--motion-fade);
   }
 
   ::-webkit-scrollbar-thumb:hover {
@@ -883,5 +1041,42 @@ section.content-grid {
 
   .snywyLogo {
     font-size: clamp(5rem, 28vw, 12rem);
+  }
+}
+
+/* Accessibility: full prefers-reduced-motion support */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-delay: 0s !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-delay: 0s !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .navBar a:hover,
+  .navBar a:active,
+  .linkBtn:hover,
+  .linkBtn:active,
+  .linkCard:hover,
+  .cardRef:hover,
+  .jamBanner:hover,
+  .jamBanner:hover .bannerJam,
+  .project:hover,
+  .site-preview a:hover,
+  .lightbox-close:hover,
+  .lightbox img,
+  .lightbox.show img {
+    transform: none !important;
+  }
+
+  #tab-home.active h1,
+  #tab-home.active .banner,
+  main section.content-row.page-enter {
+    animation: none !important;
   }
 }
