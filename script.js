@@ -31,13 +31,13 @@ const motion = {
   }
 };
 
-function updateNav(name) {
+function updateNav(name, animate = true) {
   document.querySelectorAll('.containerBtn a').forEach(link => {
     const isActive = link.dataset.tab === name;
     link.classList.toggle('active', isActive);
 
     /* The selected nav pill gets the one expressive micro-bounce */
-    if (isActive && !reduceMotionQuery.matches) {
+    if (animate && isActive && !reduceMotionQuery.matches) {
       link.animate(
         [
           { transform: 'scale(0.92)' },
@@ -199,7 +199,8 @@ async function showTab(name) {
   const token = ++navigationToken;
   const incoming = document.getElementById('tab-' + name);
 
-  updateNav(name);
+  /* Skip the pill bounce on the initial load so it doesn't fight the navbar entrance */
+  updateNav(name, initialViewShown);
 
   if (!incoming) return;
 

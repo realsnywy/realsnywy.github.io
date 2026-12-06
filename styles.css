@@ -43,6 +43,10 @@ footer {
   color: var(--text-light);
 }
 
+html {
+  scrollbar-gutter: stable;
+}
+
 header {
   position: fixed;
   top: 0;
@@ -126,6 +130,8 @@ main {
   padding-top: 90px;
   padding-bottom: 90px;
   box-sizing: border-box;
+  overflow-x: visible;
+  overflow-y: clip;
 }
 
 footer {
@@ -914,20 +920,13 @@ iframe.iframe-enter {
   }
 }
 
-.navBar {
+.navBar,
+footer {
   animation-name: page-fade, intro-rise;
   animation-duration: var(--motion-fade-duration), var(--motion-spatial-duration);
   animation-timing-function: var(--motion-fade-easing), var(--motion-spatial-easing);
   animation-delay: 0ms, 0ms;
   animation-fill-mode: both, both;
-}
-
-footer {
-  animation-name: page-fade;
-  animation-duration: var(--motion-fade-duration);
-  animation-timing-function: var(--motion-fade-easing);
-  animation-delay: 220ms;
-  animation-fill-mode: both;
 }
 
 section.content-grid {
