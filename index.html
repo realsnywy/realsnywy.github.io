@@ -4,13 +4,16 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link
-      id="favicon"
-      class="theme-icon"
       rel="icon"
-      type="image/png"
-      data-light="./assets/imgs/Snywy(LogoWhite).svg"
-      data-dark="./assets/imgs/Snywy(LogoBlack).svg"
+      type="image/svg+xml"
+      href="./assets/imgs/Snywy(LogoBlack).svg"
+      media="(prefers-color-scheme: light)"
+    />
+    <link
+      rel="icon"
+      type="image/svg+xml"
       href="./assets/imgs/Snywy(LogoWhite).svg"
+      media="(prefers-color-scheme: dark)"
     />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -22,20 +25,31 @@
       referrerpolicy="no-referrer"
     />
     <link
+      rel="preload"
+      as="font"
+      type="font/woff2"
+      crossorigin
+      href="https://fonts.gstatic.com/s/googlesansflex/v28/t5t2IQcYNIWbFgDgAAzZ34auoVyXkJCOgPnaVGBbN5jVsbG572o.woff2"
+    />
+    <link
       href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:slnt,wdth,wght,ROND@-10..0,75..151,400..700,0..100&display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="./styles.css" />
+    <noscript>
+      <style>
+        .navBar,
+        footer {
+          animation: none !important;
+        }
+      </style>
+    </noscript>
     <title>SnywyOS</title>
   </head>
   <body>
     <header>
       <section class="navBar">
-        <img
-          class="theme-icon"
-          src="./assets/imgs/Snywy(LogoWhite).svg"
-          alt="SnywyOS"
-        />
+        <img src="./assets/imgs/Snywy(LogoWhite).svg" alt="SnywyOS" />
         <div class="containerBtn">
           <a class="active" data-tab="home" href="#home">home</a>
           <a data-tab="projects" href="#projects">projects</a>

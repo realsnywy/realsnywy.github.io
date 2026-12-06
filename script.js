@@ -9,25 +9,35 @@ function resetScrollToTop() {
   window.scrollTo(0, 0);
 }
 
+function markChromeReady() {
+  document.documentElement.classList.add('chrome-ready');
+}
+
+/* Safety net in case the first page never finishes loading */
+setTimeout(markChromeReady, 2000);
+
 resetScrollToTop();
 document.addEventListener('DOMContentLoaded', resetScrollToTop, { once: true });
 
 /* Material 3 Expressive motion helpers */
 
 const reduceMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+const rootStyle = getComputedStyle(document.documentElement);
+const motionToken = name => rootStyle.getPropertyValue(name).trim();
+const motionTime = name => parseFloat(motionToken(name));
 
 const motion = {
   spatial: {
-    duration: 500,
-    easing: 'cubic-bezier(0.38, 1.21, 0.22, 1.00)'
+    duration: motionTime('--motion-spatial-duration'),
+    easing: motionToken('--motion-spatial-easing')
   },
   spatialFast: {
-    duration: 350,
-    easing: 'cubic-bezier(0.42, 1.67, 0.21, 0.90)'
+    duration: motionTime('--motion-spatial-fast-duration'),
+    easing: motionToken('--motion-spatial-fast-easing')
   },
   fade: {
-    duration: 200,
-    easing: 'cubic-bezier(0.34, 0.80, 0.34, 1.00)'
+    duration: motionTime('--motion-fade-duration'),
+    easing: motionToken('--motion-fade-easing')
   }
 };
 
@@ -60,7 +70,8 @@ function activateView(incoming) {
     if (!isActive) section.removeAttribute('aria-busy');
   });
 
-    incoming.removeAttribute('aria-busy');
+  incoming.removeAttribute('aria-busy');
+  markChromeReady();
 }
 
 function leaveView(section) {
@@ -96,6 +107,7 @@ function leaveView(section) {
 }
 
 function enterView(section) {
+  markChromeReady();
   section.classList.remove('view-leave', 'view-loading');
   void section.offsetWidth;
   section.classList.add('view-enter');
@@ -128,18 +140,6 @@ function enterView(section) {
 
   section.addEventListener('animationend', onEnd);
   timer = setTimeout(finish, motion.spatial.duration + 120);
-}
-
-function setTheme(theme) {
-  document.querySelectorAll('.theme-icon').forEach(el => {
-    const newSrc = el.dataset[theme];
-    if (!newSrc) return;
-    if (el.tagName === 'LINK') {
-      el.href = newSrc;
-    } else {
-      el.src = newSrc;
-    }
-  });
 }
 
 /* Load the HTML files from ./assets/pages into their section */
@@ -226,6 +226,8 @@ async function showTab(name) {
     incoming.classList.remove('view-leave');
     return;
   }
+
+  resetScrollToTop();
 
   if (reduceMotionQuery.matches) {
     activateView(incoming);

@@ -174,16 +174,6 @@ iframe {
   color: #dc3327;
 }
 
-.link {
-  font-variation-settings:
-  "wdth" 125,
-  "ROND" 100,
-  "slnt" 0;
-  background-color: var(--color-darkVr);
-  padding: 15px;
-  border-radius: var(--padding-btn);
-}
-
 .shiny {
   font-variation-settings:
   "wdth" 151,
@@ -927,14 +917,12 @@ footer {
   animation-timing-function: var(--motion-fade-easing), var(--motion-spatial-easing);
   animation-delay: 0ms, 0ms;
   animation-fill-mode: both, both;
+  animation-play-state: paused;
 }
 
-section.content-grid {
-  height: 100%;
-  display: grid;
-  grid-template-columns: 1fr 3fr;
-  grid-template-rows: minmax(0, 1fr);
-  gap: 15px;
+html.chrome-ready .navBar,
+html.chrome-ready footer {
+  animation-play-state: running;
 }
 
 /* scroll bar */
