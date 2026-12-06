@@ -14,11 +14,17 @@
     />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preconnect" href="https://i.imgur.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,slnt,wdth,wght,GRAD,ROND@1..144,-10..0,25..151,1..1000,-200..150,0..100&display=swap"
+      rel="preload"
+      as="image"
+      href="https://i.imgur.com/E3wHUia.png"
+      referrerpolicy="no-referrer"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:slnt,wdth,wght,ROND@-10..0,75..151,400..700,0..100&display=swap"
       rel="stylesheet"
     />
-    <!--Google Sans Flex-->
     <link rel="stylesheet" href="./styles.css" />
     <title>SnywyOS</title>
   </head>
@@ -40,7 +46,7 @@
       </section>
     </header>
     <main>
-      <section id="tab-home" class="content-row active">
+      <section id="tab-home" class="content-row active view-loading">
         <home-page></home-page>
       </section>
       <section id="tab-projects" class="content-row">
@@ -59,7 +65,7 @@
         <p><span id="current-year"></span> &#64; Snywy the Dwagon</p>
       </footer>
     </main>
+    <script src="https://cdn.jsdelivr.net/npm/mousetrap@1.6.5/mousetrap.min.js"></script>
+    <script src="./script.js"></script>
   </body>
-  <script src="https://cdn.jsdelivr.net/npm/mousetrap@1.6.5/mousetrap.min.js"></script>
-  <script src="./script.js"></script>
 </html>

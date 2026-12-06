@@ -31,56 +31,6 @@ const motion = {
   }
 };
 
-const IFRAME_LOAD_TIMEOUT = 2000;
-
-/* Material 3 view/iframe transition helpers */
-
-function trackIframes(root) {
-  root.querySelectorAll('iframe').forEach(iframe => {
-    if (iframe.dataset.motionTracked === 'true') return;
-    iframe.dataset.motionTracked = 'true';
-
-    if (iframe.contentDocument?.readyState === 'complete') {
-      iframe.dataset.loaded = 'true';
-    }
-
-    iframe.addEventListener('load', () => {
-      iframe.dataset.loaded = 'true';
-    }, { once: true });
-  });
-}
-
-function waitForIframes(section) {
-  if (!section) return Promise.resolve();
-
-  const pending = Array.from(section.querySelectorAll('iframe'))
-    .filter(iframe => iframe.dataset.loaded !== 'true');
-
-  if (pending.length === 0) return Promise.resolve();
-
-  return new Promise(resolve => {
-    let remaining = pending.length;
-    let settled = false;
-    let timer;
-
-    const finish = () => {
-      if (settled) return;
-      settled = true;
-      clearTimeout(timer);
-      pending.forEach(iframe => iframe.removeEventListener('load', onLoad));
-      resolve();
-    };
-
-    const onLoad = () => {
-      remaining -= 1;
-      if (remaining <= 0) finish();
-    };
-
-    pending.forEach(iframe => iframe.addEventListener('load', onLoad, { once: true }));
-    timer = setTimeout(finish, IFRAME_LOAD_TIMEOUT);
-  });
-}
-
 function updateNav(name) {
   document.querySelectorAll('.containerBtn a').forEach(link => {
     const isActive = link.dataset.tab === name;
@@ -91,7 +41,7 @@ function updateNav(name) {
       link.animate(
         [
           { transform: 'scale(0.92)' },
-          { transform: 'scale(1)' }
+                   { transform: 'scale(1)' }
         ],
         motion.spatialFast
       );
@@ -110,7 +60,7 @@ function activateView(incoming) {
     if (!isActive) section.removeAttribute('aria-busy');
   });
 
-  incoming.removeAttribute('aria-busy');
+    incoming.removeAttribute('aria-busy');
 }
 
 function leaveView(section) {
@@ -125,7 +75,6 @@ function leaveView(section) {
       settled = true;
       clearTimeout(timer);
       section.removeEventListener('animationend', onEnd);
-      /* Keep view-leave in place so the faded view stays invisible until hidden. */
       resolve();
     };
 
@@ -141,21 +90,21 @@ function leaveView(section) {
       iframe.classList.remove('iframe-enter');
     });
     section.classList.add('view-leave');
-    void section.offsetWidth; /* force the fade to start from the current frame */
+    void section.offsetWidth;
     timer = setTimeout(finish, motion.fade.duration + 80);
   });
 }
 
 function enterView(section) {
   section.classList.remove('view-leave', 'view-loading');
-  void section.offsetWidth; /* commit the visible display/layout state first */
+  void section.offsetWidth;
   section.classList.add('view-enter');
 
   const iframes = Array.from(section.querySelectorAll('iframe'));
 
   iframes.forEach(iframe => {
     iframe.classList.remove('iframe-enter');
-    void iframe.offsetWidth; /* restart the iframe spring after layout */
+    void iframe.offsetWidth;
     iframe.classList.add('iframe-enter');
   });
 
@@ -181,7 +130,7 @@ function enterView(section) {
   timer = setTimeout(finish, motion.spatial.duration + 120);
 }
 
-function setTheme(theme) { // theme = 'light' or 'dark'
+function setTheme(theme) {
   document.querySelectorAll('.theme-icon').forEach(el => {
     const newSrc = el.dataset[theme];
     if (!newSrc) return;
@@ -224,7 +173,6 @@ class PageLoader extends HTMLElement {
       const response = await fetch(`./assets/pages/${name}.html`);
       if (!response.ok) throw new Error(`Could not load ${name}.html (${response.status})`);
       this.innerHTML = await response.text();
-      trackIframes(this);
     } catch (error) {
       console.error(error);
       this.innerHTML = `<p>Could not load <b>${name}.html</b>. If you opened index.html directly, use a local server (VS Code Live Server, or run <code>python -m http.server</code>).</p>`;
@@ -257,20 +205,19 @@ async function showTab(name) {
 
   const outgoing = document.querySelector('main .content-row.active');
 
-  /* Initial index load: the CSS entrance runs as soon as the partial is ready */
+  /* Initial index load: use the same smooth enterView() once partial HTML is ready */
   if (!initialViewShown) {
     initialViewShown = true;
-
-    if (reduceMotionQuery.matches) {
-      activateView(incoming);
-      return;
-    }
 
     const loader = incoming.firstElementChild;
     if (loader && loader.ready) await loader.ready;
     if (token !== navigationToken) return;
 
     activateView(incoming);
+
+    if (!reduceMotionQuery.matches) {
+      enterView(incoming);
+    }
     return;
   }
 
@@ -293,22 +240,14 @@ async function showTab(name) {
     if (token !== navigationToken) return;
   }
 
-  /* Commit the incoming display state before applying any animation. */
   incoming.classList.add('view-loading', 'active');
   void incoming.offsetWidth;
 
-  /* Hide the outgoing view only after the incoming view is display-committed. */
   if (outgoing) {
     outgoing.classList.remove('active', 'view-leave');
     void outgoing.offsetWidth;
   }
 
-  incoming.setAttribute('aria-busy', 'true');
-
-  await waitForIframes(incoming);
-  if (token !== navigationToken) return;
-
-  incoming.removeAttribute('aria-busy');
   enterView(incoming);
 }
 
@@ -323,55 +262,55 @@ document.addEventListener('DOMContentLoaded', showTabFromHash);
 /* MouseTrap */
 
 Mousetrap.bind('d a r k o n', function() {
-    alert("Hey, don't you dare make him sad or anything. I'll beat you up! Love u bab (lessThanThree).");
+  alert("Hey, don't you dare make him sad or anything. I'll beat you up! Love u bab (lessThanThree).");
 });
 
 Mousetrap.bind('n e s h', function() {
-    alert("Ixnywy :3 - gosh I am so retarded lol.");
+  alert("Ixnywy :3 - gosh I am so retarded lol.");
 });
 
 Mousetrap.bind('s n y w y', function() {
-    alert("The heck you touching me bro, back off.");
+  alert("The heck you touching me bro, back off.");
 });
 
 Mousetrap.bind('c a t', function() {
-    alert("Meeow pprrr prrrr.. you done?");
+  alert("Meeow pprrr prrrr.. you done?");
 });
 
 Mousetrap.bind('w o l f', function() {
-    alert("Heyy.. I'm back from the dead! So who are you.. exactly...?");
+  alert("Heyy.. I'm back from the dead! So who are you.. exactly...?");
 });
 
 Mousetrap.bind('s e a l', function() {
-    alert("WAWRRFF WARFF -tongue-");
+  alert("WAWRRFF WARFF -tongue-");
 });
 
 Mousetrap.bind('b o l a', function() {
-    alert("bola.");
+  alert("bola.");
 });
 
 Mousetrap.bind('m i n t h', function() {
-    alert("Are you.. trying to get access to my files? Do I need to invite Zonia? Hm?");
+  alert("Are you.. trying to get access to my files? Do I need to invite Zonia? Hm?");
 });
 
 Mousetrap.bind('z o n i a', function() {
-    alert("So much stuff in here! Wonder how can I be just like Minth..");
+  alert("So much stuff in here! Wonder how can I be just like Minth..");
 });
 
 /* Secret links page button */
 
 Mousetrap.bind('d i s c o r d', function() {
-    const secret = document.getElementById('secret-discord');
-    if (!secret) return;
+  const secret = document.getElementById('secret-discord');
+  if (!secret) return;
 
-    const card = secret.closest('.linkCard');
-    if (card) {
-        card.hidden = false;
-        const image = card.querySelector('img');
-        if (image) image.hidden = false;
-    }
+  const card = secret.closest('.linkCard');
+  if (card) {
+    card.hidden = false;
+    const image = card.querySelector('img');
+    if (image) image.hidden = false;
+  }
 
-    secret.hidden = false;
+  secret.hidden = false;
 });
 
 /* Mousetrap easter egg: p a w */
@@ -390,23 +329,23 @@ vineBoomPreload.preload = 'auto';
 let eggAnim = null;
 
 Mousetrap.bind('p a w', () => {
-    const sfx = new Audio(vineBoomSrc);
-    sfx.volume = 0.6;
-    sfx.play();
+  const sfx = new Audio(vineBoomSrc);
+  sfx.volume = 0.6;
+  sfx.play();
 
-    if (eggAnim) eggAnim.cancel();
+  if (eggAnim) eggAnim.cancel();
 
-    eggAnim = eggImg.animate(
-        [
-            { opacity: 1 },
-            { opacity: 1, offset: 0.15 },
-            { opacity: 0 }
-        ],
-        {
-            duration: reduceMotionQuery.matches ? 900 : 1200,
-            easing: motion.fade.easing
-        }
-    );
+  eggAnim = eggImg.animate(
+    [
+      { opacity: 1 },
+      { opacity: 1, offset: 0.15 },
+      { opacity: 0 }
+    ],
+    {
+      duration: reduceMotionQuery.matches ? 900 : 1200,
+      easing: motion.fade.easing
+    }
+  );
 });
 
 /* RefSheet fullscreen viewer */
@@ -430,32 +369,32 @@ lightbox.appendChild(lightboxClose);
 document.body.appendChild(lightbox);
 
 function openLightbox(image) {
-    lightboxImg.src = image.currentSrc || image.src;
-    lightboxImg.alt = image.alt || '';
-    lightbox.classList.add('show');
-    document.body.style.overflow = 'hidden';
+  lightboxImg.src = image.currentSrc || image.src;
+  lightboxImg.alt = image.alt || '';
+  lightbox.classList.add('show');
+  document.body.style.overflow = 'hidden';
 }
 
 function closeLightbox() {
-    lightbox.classList.remove('show');
-    document.body.style.overflow = '';
-    lightboxImg.src = '';
+  lightbox.classList.remove('show');
+  document.body.style.overflow = '';
+  lightboxImg.src = '';
 }
 
 document.addEventListener('click', event => {
-    const image = event.target.closest('.cardRef img');
-    if (image) {
-        openLightbox(image);
-        return;
-    }
+  const image = event.target.closest('.cardRef img');
+  if (image) {
+    openLightbox(image);
+    return;
+  }
 
-    if (event.target === lightbox || event.target === lightboxClose) {
-        closeLightbox();
-    }
+  if (event.target === lightbox || event.target === lightboxClose) {
+    closeLightbox();
+  }
 });
 
 document.addEventListener('keydown', event => {
-    if (event.key === 'Escape' && lightbox.classList.contains('show')) {
-        closeLightbox();
-    }
+  if (event.key === 'Escape' && lightbox.classList.contains('show')) {
+    closeLightbox();
+  }
 });

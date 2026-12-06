@@ -52,16 +52,16 @@ header {
 }
 
 /*
-  wdht = 25 > 151
-  ROND = 0 > 100
-  slnt = 0 > -10
-*/
+ * wdth = 75 > 151
+ * ROND = 0 > 100
+ * slnt = 0 > -10
+ */
 
 h1 {
   font-variation-settings:
-    "wdth" 105,
-    "ROND" 25,
-    "slnt" 0;
+  "wdth" 105,
+  "ROND" 25,
+  "slnt" 0;
   text-align: center;
   font-size: 75px;
   user-select: none;
@@ -70,9 +70,9 @@ h1 {
 h2 {
   font-optical-sizing: auto;
   font-variation-settings:
-    "wdth" 105,
-    "ROND" 75,
-    "slnt" 0;
+  "wdth" 105,
+  "ROND" 75,
+  "slnt" 0;
   text-align: center;
   font-size: 55px;
   user-select: none;
@@ -81,9 +81,9 @@ h2 {
 h3 {
   font-optical-sizing: auto;
   font-variation-settings:
-    "wdth" 75,
-    "ROND" 55,
-    "slnt" 0;
+  "wdth" 75,
+  "ROND" 55,
+  "slnt" 0;
   text-align: center;
   font-size: 35px;
   user-select: none;
@@ -93,9 +93,9 @@ p,
 a {
   font-optical-sizing: auto;
   font-variation-settings:
-    "wdth" 105,
-    "ROND" 25,
-    "slnt" 0;
+  "wdth" 105,
+  "ROND" 25,
+  "slnt" 0;
   font-size: 18px;
 }
 
@@ -115,6 +115,7 @@ hr {
 }
 
 main {
+  position: relative;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -122,11 +123,9 @@ main {
   width: 725px;
   max-width: 100%;
   margin: 0 auto;
-  padding-top: 90px; /* altura aproximada do header */
-  padding-bottom: 90px; /* altura aproximada do footer */
+  padding-top: 90px;
+  padding-bottom: 90px;
   box-sizing: border-box;
-  overflow-x: visible;
-  overflow-y: clip; /* keep entrance translateY offsets out of document overflow */
 }
 
 footer {
@@ -155,25 +154,25 @@ iframe {
 
 .color {
   font-variation-settings:
-    "wdth" 125,
-    "ROND" 100,
-    "slnt" 0;
+  "wdth" 125,
+  "ROND" 100,
+  "slnt" 0;
   color: var(--color-main);
 }
 
 .colorEvil {
   font-variation-settings:
-    "wdth" 125,
-    "ROND" 100,
-    "slnt" 0;
+  "wdth" 125,
+  "ROND" 100,
+  "slnt" 0;
   color: #dc3327;
 }
 
 .link {
   font-variation-settings:
-    "wdth" 125,
-    "ROND" 100,
-    "slnt" 0;
+  "wdth" 125,
+  "ROND" 100,
+  "slnt" 0;
   background-color: var(--color-darkVr);
   padding: 15px;
   border-radius: var(--padding-btn);
@@ -181,45 +180,45 @@ iframe {
 
 .shiny {
   font-variation-settings:
-    "wdth" 151,
-    "ROND" 100,
-    "slnt" 0;
+  "wdth" 151,
+  "ROND" 100,
+  "slnt" 0;
   color: #628aef;
   font-weight: bold;
 }
 
 .darkColors {
   font-variation-settings:
-    "wdth" 151,
-    "ROND" 100,
-    "slnt" 0;
+  "wdth" 151,
+  "ROND" 100,
+  "slnt" 0;
   color: #7782ee;
   font-weight: bold;
 }
 
 .golden {
   font-variation-settings:
-    "wdth" 151,
-    "ROND" 100,
-    "slnt" 0;
+  "wdth" 151,
+  "ROND" 100,
+  "slnt" 0;
   color: #84d7c9;
   font-weight: bold;
 }
 
 .swear {
   font-variation-settings:
-    "wdth" 151,
-    "ROND" 100,
-    "slnt" -10;
+  "wdth" 151,
+  "ROND" 100,
+  "slnt" -10;
   color: #ff564a;
   font-weight: bold;
 }
 
 .snywyLogo {
   font-variation-settings:
-    "wdth" 125,
-    "ROND" 100,
-    "slnt" 0;
+  "wdth" 125,
+  "ROND" 100,
+  "slnt" 0;
   color: var(--color-main);
   font-size: 255px;
   text-align: center;
@@ -252,19 +251,19 @@ iframe {
   border-color: transparent;
   color: var(--text-light);
   transition:
-    background-color var(--motion-fade),
-    color var(--motion-fade),
-    border-color var(--motion-fade),
-    box-shadow var(--motion-fade),
-    border-radius var(--motion-spatial-fast),
-    transform var(--motion-spatial-fast);
+  background-color var(--motion-fade),
+  color var(--motion-fade),
+  border-color var(--motion-fade),
+  box-shadow var(--motion-fade),
+  border-radius var(--motion-spatial-fast),
+  transform var(--motion-spatial-fast);
   -webkit-tap-highlight-color: transparent;
   user-select: none;
 }
 
 .navBar a:hover {
   background-color: color-mix(in srgb, var(--color-main) 45%, transparent);
-  color: var(--color-light);
+  color: var(--text-light);
   box-shadow: 0 1px 3px rgb(0 0 0 / 18%);
   border-radius: var(--shape-btn-hover);
   transform: translateY(-1px);
@@ -317,9 +316,9 @@ iframe {
   background-color: color-mix(in srgb, var(--text-light) 8%, transparent);
   box-shadow: 0 1px 2px rgb(0 0 0 / 30%);
   transition:
-    border-radius var(--motion-spatial),
-    box-shadow var(--motion-fade),
-    transform var(--motion-spatial);
+  border-radius var(--motion-spatial),
+  box-shadow var(--motion-fade),
+  transform var(--motion-spatial);
 }
 
 .cardRef:hover {
@@ -364,8 +363,8 @@ iframe {
   visibility: hidden;
   pointer-events: none;
   transition:
-    opacity var(--motion-fade),
-    visibility 0s linear var(--motion-fade-duration);
+  opacity var(--motion-fade),
+  visibility 0s linear var(--motion-fade-duration);
 }
 
 .lightbox.show {
@@ -402,9 +401,9 @@ iframe {
   line-height: 1;
   cursor: pointer;
   transition:
-    background-color var(--motion-fade),
-    border-radius var(--motion-spatial-fast),
-    transform var(--motion-spatial-fast);
+  background-color var(--motion-fade),
+  border-radius var(--motion-spatial-fast),
+  transform var(--motion-spatial-fast);
 }
 
 .lightbox-close:hover {
@@ -427,8 +426,8 @@ iframe {
   overflow: hidden;
   cursor: pointer;
   transition:
-    transform var(--motion-spatial),
-    border-radius var(--motion-spatial);
+  transform var(--motion-spatial),
+  border-radius var(--motion-spatial);
 }
 
 .site-preview img {
@@ -477,8 +476,8 @@ iframe {
 
 .secret-link:not([hidden]) {
   animation:
-    secret-fade var(--motion-fade) var(--motion-fade-easing),
-    secret-pop var(--motion-spatial-fast) var(--motion-spatial-fast-easing);
+  secret-fade var(--motion-fade) var(--motion-fade-easing),
+  secret-pop var(--motion-spatial-fast) var(--motion-spatial-fast-easing);
 }
 
 @keyframes secret-fade {
@@ -500,14 +499,14 @@ iframe {
 }
 
 .pawb {
-    position: fixed;
-    inset: 0;
-    width: 100vw;
-    height: 100dvh;
-    object-fit: fill;
-    z-index: 9999;
-    pointer-events: none;
-    opacity: 0;
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100dvh;
+  object-fit: fill;
+  z-index: 9999;
+  pointer-events: none;
+  opacity: 0;
 }
 
 .tags {
@@ -526,11 +525,11 @@ iframe {
 
 .nameTag p {
   font-variation-settings:
-    "wdth" 125,
-    "ROND" 100,
-    "slnt" 0;
+  "wdth" 125,
+  "ROND" 100,
+  "slnt" 0;
   background-color: none;
-  color: var(--color-dark)
+  color: var(--color-dark);
 }
 
 .links {
@@ -554,10 +553,10 @@ iframe {
   background-color: color-mix(in srgb, var(--text-light) 8%, transparent);
   box-shadow: 0 1px 2px rgb(0 0 0 / 30%);
   transition:
-    background-color var(--motion-fade),
-    border-radius var(--motion-spatial),
-    box-shadow var(--motion-fade),
-    transform var(--motion-spatial);
+  background-color var(--motion-fade),
+  border-radius var(--motion-spatial),
+  box-shadow var(--motion-fade),
+  transform var(--motion-spatial);
 }
 
 .linkCard:hover {
@@ -591,12 +590,12 @@ iframe {
   border-color: transparent;
   color: var(--text-light);
   transition:
-    background-color var(--motion-fade),
-    color var(--motion-fade),
-    border-color var(--motion-fade),
-    box-shadow var(--motion-fade),
-    border-radius var(--motion-spatial-fast),
-    transform var(--motion-spatial-fast);
+  background-color var(--motion-fade),
+  color var(--motion-fade),
+  border-color var(--motion-fade),
+  box-shadow var(--motion-fade),
+  border-radius var(--motion-spatial-fast),
+  transform var(--motion-spatial-fast);
   -webkit-tap-highlight-color: transparent;
   user-select: none;
 }
@@ -645,9 +644,9 @@ iframe {
   text-decoration: none;
   color: inherit;
   transition:
-    border-radius var(--motion-spatial),
-    box-shadow var(--motion-fade),
-    transform var(--motion-spatial);
+  border-radius var(--motion-spatial),
+  box-shadow var(--motion-fade),
+  transform var(--motion-spatial);
 }
 
 .jamBanner:hover {
@@ -725,9 +724,9 @@ iframe {
   background: var(--color-darkVr);
   box-shadow: 0 1px 3px rgb(0 0 0 / 25%);
   transition:
-    border-radius var(--motion-spatial),
-    box-shadow var(--motion-fade),
-    transform var(--motion-spatial);
+  border-radius var(--motion-spatial),
+  box-shadow var(--motion-fade),
+  transform var(--motion-spatial);
 }
 
 .project:hover {
@@ -763,9 +762,9 @@ iframe {
 
 .titleText {
   font-variation-settings:
-    "wdth" 125,
-    "ROND" 25,
-    "slnt" 0;
+  "wdth" 125,
+  "ROND" 25,
+  "slnt" 0;
   font-weight: bold;
 }
 
@@ -816,7 +815,7 @@ iframe {
   padding: 10px 18px;
 }
 
-/* sections */
+/* sections — keep inactive views mounted so iframes don't reload on tab switch */
 
 home-page,
 projects-page,
@@ -827,15 +826,31 @@ links-page {
 }
 
 main section.content-row {
-  display: none;
+  position: absolute;
+  top: 90px;
+  left: 0;
+  right: 0;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  visibility: hidden;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 0;
 }
 
 main section.content-row.active {
-  display: flex;
-  flex-direction: column;
+  position: relative;
+  top: auto;
+  left: auto;
+  right: auto;
+  visibility: visible;
+  opacity: 1;
+  pointer-events: auto;
+  z-index: 1;
 }
 
-/* Page changes: fade the old view, then spring the incoming view into place */
+/* Page changes & initial load: fade old view, spring incoming view + iframes */
 main section.content-row.view-leave {
   animation: view-fade-out var(--motion-fade) var(--motion-fade-easing) both;
   pointer-events: none;
@@ -863,7 +878,6 @@ main section.content-row.view-enter {
   animation-fill-mode: both, both;
 }
 
-/* Direct iframe animation avoids section-selector specificity conflicts */
 iframe.iframe-enter {
   animation-name: page-fade, iframe-morph;
   animation-duration: var(--motion-fade-duration), var(--motion-spatial-duration);
@@ -900,7 +914,6 @@ iframe.iframe-enter {
   }
 }
 
-/* Pure-CSS staggered entrance for the initial index load */
 .navBar {
   animation-name: page-fade, intro-rise;
   animation-duration: var(--motion-fade-duration), var(--motion-spatial-duration);
@@ -909,29 +922,12 @@ iframe.iframe-enter {
   animation-fill-mode: both, both;
 }
 
-#tab-home.active h1 {
-  animation-name: page-fade, intro-rise;
-  animation-duration: var(--motion-fade-duration), var(--motion-spatial-duration);
-  animation-timing-function: var(--motion-fade-easing), var(--motion-spatial-easing);
-  animation-delay: 80ms, 80ms;
-  animation-fill-mode: both, both;
-}
-
-#tab-home.active .banner {
-  transform-origin: center bottom;
-  animation-name: page-fade, intro-rise;
-  animation-duration: var(--motion-fade-duration), var(--motion-spatial-duration);
-  animation-timing-function: var(--motion-fade-easing), var(--motion-spatial-easing);
-  animation-delay: 160ms, 160ms;
-  animation-fill-mode: both, both;
-}
-
 footer {
-  animation-name: page-fade, intro-rise;
-  animation-duration: var(--motion-fade-duration), var(--motion-spatial-duration);
-  animation-timing-function: var(--motion-fade-easing), var(--motion-spatial-easing);
-  animation-delay: 240ms, 240ms;
-  animation-fill-mode: both, both;
+  animation-name: page-fade;
+  animation-duration: var(--motion-fade-duration);
+  animation-timing-function: var(--motion-fade-easing);
+  animation-delay: 220ms;
+  animation-fill-mode: both;
 }
 
 section.content-grid {
@@ -944,7 +940,6 @@ section.content-grid {
 
 /* scroll bar */
 
-/* Chrome, Edge e Safari: barra arredondada no estilo Material You */
 @supports selector(::-webkit-scrollbar) {
   ::-webkit-scrollbar {
     width: 10px;
@@ -967,7 +962,6 @@ section.content-grid {
   }
 }
 
-/* Firefox: propriedades padrão */
 @supports not selector(::-webkit-scrollbar) {
   * {
     scrollbar-width: thin;
@@ -1014,6 +1008,13 @@ section.content-grid {
     align-items: stretch;
     width: 100%;
     padding: 20px 14px 100px;
+  }
+
+  main section.content-row {
+    top: 20px;
+    left: 14px;
+    right: 14px;
+    width: auto;
   }
 
   h1 {
@@ -1119,8 +1120,6 @@ section.content-grid {
   }
 
   .navBar,
-  #tab-home.active h1,
-  #tab-home.active .banner,
   footer,
   main section.content-row.view-leave,
   main section.content-row.view-enter,
