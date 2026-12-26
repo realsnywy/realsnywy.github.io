@@ -401,3 +401,85 @@ document.addEventListener('keydown', event => {
     closeLightbox();
   }
 });
+
+/* Theme Selector */
+
+const themes = {
+  dragon: {
+    '--color-main': '#84fec5',
+    '--color-accent': '#57b996',
+    '--color-darkVr': '#0e4849',
+    '--color-dark': '#082929',
+    '--text-light': 'white',
+    '--text-black': 'black',
+  },
+  cat: {
+    '--color-main': '#7A5A94',
+    '--color-accent': '#5E4475',
+    '--color-darkVr': '#4B2F63',
+    '--color-dark': '#361B4E',
+    '--text-light': 'white',
+    '--text-black': 'black',
+  },
+  seal: {
+    '--color-main': '#5C617A',
+    '--color-accent': '#464A63',
+    '--color-darkVr': '#1D2645',
+    '--color-dark': '#1f2342',
+    '--text-light': 'white',
+    '--text-black': 'black',
+  },
+  wolf: {
+    '--color-main': '#BC29EF',
+    '--color-accent': '#61147E',
+    '--color-darkVr': '#290935',
+    '--color-dark': '#390f4b',
+    '--text-light': 'white',
+    '--text-black': 'black',
+  }
+};
+
+const themeOrder = ['dragon', 'cat', 'seal', 'wolf'];
+let currentTheme = 'dragon';
+
+function applyTheme(name) {
+  const root = document.documentElement;
+  const theme = themes[name];
+  Object.keys(theme).forEach(property => {
+    root.style.setProperty(property, theme[property]);
+  });
+}
+
+function getNextTheme() {
+  const currentIndex = themeOrder.indexOf(currentTheme);
+  return themeOrder[(currentIndex + 1) % themeOrder.length];
+}
+
+function updateThemeButton() {
+  const button = document.getElementById('themeToggleBtn');
+  if (!button) return;
+  const nextTheme = getNextTheme();
+  const labelMap = {
+    dragon: 'Dragon Theme',
+    dog: 'Dog Theme',
+    deer: 'Deer Theme',
+  };
+  // Update the accessible label only, never the visible content.
+  button.setAttribute('aria-label', `Switch to ${labelMap[nextTheme] || 'next theme'}`);
+}
+
+function swColor() {
+  currentTheme = getNextTheme();
+  applyTheme(currentTheme);
+  updateThemeButton();
+}
+
+const themeButton = document.getElementById('themeToggleBtn');
+if (themeButton) {
+  themeButton.addEventListener('click', swColor);
+}
+
+window.addEventListener('load', function() {
+  applyTheme(currentTheme);
+  updateThemeButton();
+});

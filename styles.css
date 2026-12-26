@@ -630,7 +630,7 @@ iframe {
 .jamBanner {
   display: block;
   position: relative;
-  aspect-ratio: 16 / 10;
+  aspect-ratio: 16 / 16;
   overflow: hidden;
   padding: 0;
   border: 0;
