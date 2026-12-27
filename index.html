@@ -3,6 +3,17 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="SnywyOS — the personal website of Snywy: projects, links, about and more."
+    />
+    <meta name="theme-color" content="#082929" />
+    <meta property="og:title" content="SnywyOS" />
+    <meta
+      property="og:description"
+      content="The personal website of Snywy: projects, links, about and more."
+    />
+    <meta property="og:type" content="website" />
     <link
       rel="icon"
       type="image/svg+xml"
@@ -35,6 +46,15 @@
       href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:slnt,wdth,wght,ROND@-10..0,75..151,400..700,0..100&display=swap"
       rel="stylesheet"
     />
+    <script>
+      /* Apply the saved theme before first paint to avoid a colour flash */
+      try {
+        const savedTheme = localStorage.getItem('theme');
+        if (['dragon', 'cat', 'seal', 'wolf'].includes(savedTheme)) {
+          document.documentElement.dataset.theme = savedTheme;
+        }
+      } catch (error) {}
+    </script>
     <link rel="stylesheet" href="./styles.css" />
     <noscript>
       <style>
@@ -56,7 +76,7 @@
           <a data-tab="comission" href="#comission">comission</a>
           <a data-tab="about" href="#about">about</a>
           <a data-tab="links" href="#links">links</a>
-          <a id="themeToggleBtn">theme</a>
+          <a id="themeToggleBtn" role="button" tabindex="0">theme</a>
         </div>
       </section>
     </header>

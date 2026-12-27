@@ -27,6 +27,28 @@
   --shape-card-hover: 20px;
 }
 
+/* Theme palettes (dragon = defaults above); applied early via data-theme */
+:root[data-theme="cat"] {
+  --color-main: #7a5a94;
+  --color-accent: #5e4475;
+  --color-darkVr: #4b2f63;
+  --color-dark: #361b4e;
+}
+
+:root[data-theme="seal"] {
+  --color-main: #5c617a;
+  --color-accent: #464a63;
+  --color-darkVr: #1d2645;
+  --color-dark: #1f2342;
+}
+
+:root[data-theme="wolf"] {
+  --color-main: #bc29ef;
+  --color-accent: #61147e;
+  --color-darkVr: #290935;
+  --color-dark: #390f4b;
+}
+
 * {
   font-family: "Google Sans Flex", sans-serif;
   font-optical-sizing: auto;
@@ -408,6 +430,11 @@ iframe {
   transform: rotate(90deg);
 }
 
+.lightbox-close:focus-visible {
+  outline: 3px solid var(--color-main);
+  outline-offset: 2px;
+}
+
 .site-preview {
   width: 100%;
   max-width: 725px;
@@ -524,7 +551,6 @@ iframe {
   "wdth" 125,
   "ROND" 100,
   "slnt" 0;
-  background-color: none;
   color: var(--color-dark);
 }
 

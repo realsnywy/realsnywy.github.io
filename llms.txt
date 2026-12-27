@@ -1,0 +1,23 @@
+# SnywyOS
+
+> Personal website of Snywy (a 23-year-old Brazilian developer and artist). Single-page site with sections for home, projects, commissions, about, and links. Built with vanilla HTML, CSS, and JavaScript.
+
+The site is a single page (`index.html`) with hash-based sections. All content is in English.
+
+## Pages
+
+- [Home](https://realsnywy.github.io/#home): Introduction to Snywy, coding skills and tools, and a SoundCloud player.
+- [Projects](https://realsnywy.github.io/#projects): Completed projects including MagicCube3D, SSLS, beepr, FurrAMP, Coinquiri, and LocalMemo.
+- [Commission](https://realsnywy.github.io/#comission): Snywy does not take commissions; points to Darkgreyrai's website instead.
+- [About](https://realsnywy.github.io/#about): More about Snywy and reference sheets for their characters (Dragon, Cat, Wolf, Seal).
+- [Links](https://realsnywy.github.io/#links): Social media, gaming profiles, and music playlists.
+
+## External Profiles
+
+- [GitHub](https://github.com/realsnywy)
+- [Twitter / X](https://twitter.com/RealSnywy)
+- [Bluesky](https://bsky.app/profile/snywy.furry.camp)
+- [Discord](https://discord.com/users/272796106595893249)
+- [Telegram](https://t.me/snywy)
+- [YouTube](https://www.youtube.com/channel/UClzeKYAY4cqeRWQZzBpYozw)
+- [Twitch](https://www.twitch.tv/realsnywy)
